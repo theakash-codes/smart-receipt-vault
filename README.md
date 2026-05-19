@@ -1,25 +1,62 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Smart Receipt Vault
 
-# Run and deploy your AI Studio app
+Smart Receipt Vault is an AI-powered receipt management and warranty tracking web application built using React, Firebase, and Gemini AI. The application allows users to securely upload receipts, extract receipt details using OCR and AI, track warranties, manage expenses, and view analytics through an interactive dashboard.
 
-This contains everything you need to run your app locally.
+## 🚀 Features
+- Google Authentication with Firebase
+- AI-powered receipt scanning and OCR extraction
+- Gemini AI receipt data analysis
+- Automatic warranty tracking
+- Firestore cloud storage
+- Expense analytics dashboard
+- Email notifications and reminders
+- Responsive modern UI
 
-View your app in AI Studio: https://ai.studio/apps/98ca5e2d-2565-44e5-8a9f-063e3fa25959
+## 🛠️ Tech Stack
+- React + TypeScript
+- Vite
+- Firebase Authentication
+- Firestore Database
+- Gemini AI API
+- OCR Text Extraction
+- Tailwind CSS
+- Recharts
 
-## Run Locally
+## ⚙️ Environment Variables
+Create a `.env` file in the root directory:
 
-**Prerequisites:**  Node.js
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
 
+🔥 Firebase Setup
+Create a Firebase project
+Enable Google Authentication
+Enable Firestore Database
+Configure Firebase Hosting
+Add localhost and deployed domains to Authorized Domains
+Replace Firebase config inside src/lib/firebase.ts
+▶️ Run Locally
+npm install
+npm run dev
+🌐 Deployment
+npm run build
+firebase deploy
+📊 Dashboard Features
+Expense tracking
+Category analytics
+Warranty reminders
+AI-generated insights
+Purchase history
+🔒 Security
+Firebase Authentication
+Firestore security rules
+Environment variable protection
+Secure API handling
+👨‍💻 Author
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-=======
-# smart-receipt-vault
-Smart Receipt Vault is a Firebase-powered web application that uses AI to scan, extract, and organize receipt data. Features include Google authentication, OCR-based receipt processing, warranty tracking, analytics dashboard, and secure cloud storage using Firestore.
->>>>>>> f12f658ff9d1bca455ba9a719dc158e8743e3d74
+Akash Jyothibabu
+
+GitHub: https://github.com/theakash-codes
