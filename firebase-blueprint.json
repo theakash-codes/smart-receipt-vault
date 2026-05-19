@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Receipt": {
+      "title": "Receipt",
+      "description": "Represents a purchase receipt and associated warranty information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "purchaseDate": { "type": "string", "format": "date-time" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "category": { "type": "string" },
+        "warrantyPeriodMonths": { "type": "number" },
+        "warrantyExpiryDate": { "type": "string", "format": "date-time" },
+        "receiptImageUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productName", "merchantName", "purchaseDate", "price", "currency", "category", "warrantyPeriodMonths", "warrantyExpiryDate", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal details of the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "age": { "type": "number" },
+        "phoneNumber": { "type": "string" },
+        "bio": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "receipts/{receiptId}": {
+      "schema": "Receipt",
+      "description": "Collection of receipts stored by users."
+    },
+    "profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile information."
+    }
+  }
+}

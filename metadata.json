@@ -1,0 +1,10 @@
+{
+  "name": "Smart Receipt Vault",
+  "description": "A comprehensive receipt management system with OCR, warranty tracking, AI insights, and cloud sync. Designed for Indian users with INR support and local retailer focus.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

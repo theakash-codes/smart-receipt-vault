@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches("^[a-zA-Z0-9._-]+$");
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Receipt Validation ---
+    function isValidReceipt(data) {
+      return data.keys().hasAll([
+        'id', 'userId', 'productName', 'merchantName', 'purchaseDate', 
+        'price', 'currency', 'category', 'warrantyPeriodMonths', 
+        'warrantyExpiryDate', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().size() <= 20 && 
+      data.userId == request.auth.uid &&
+      data.productName is string && data.productName.size() <= 300 &&
+      data.merchantName is string && data.merchantName.size() <= 200 &&
+      data.price is number && data.price >= 0 &&
+      data.currency is string && data.currency.size() <= 10 &&
+      data.category is string &&
+      data.warrantyPeriodMonths is number &&
+      data.purchaseDate is timestamp &&
+      data.warrantyExpiryDate is timestamp &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp &&
+      (!('receiptImageUrl' in data) || data.receiptImageUrl is string) &&
+      (!('notes' in data) || data.notes is string);
+    }
+
+    // --- Collection: Receipts ---
+    match /receipts/{receiptId} {
+      allow read, write: if request.auth != null && (
+        resource == null || resource.data.userId == request.auth.uid
+      );
+    }
+
+    // --- Collection: Profiles ---
+    match /profiles/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+  }
+}
